@@ -153,5 +153,22 @@ namespace Storage.Controllers
         {
             return _context.Product.Any(e => e.Id == id);
         }
+
+
+
+
+        public async Task<IActionResult> GetInventoryValue()
+        {
+            var model = _context.Product.Select(p => new ProductViewModel
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    Price = p.Price,
+                    Count = p.Count,
+                    InventoryValue = p.Price * p.Count
+                });
+            return View(await model.ToListAsync());
+		}
+
     }
 }
