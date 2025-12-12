@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Storage.Data;
 using Storage.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace Storage.Controllers
 {
@@ -169,6 +170,18 @@ namespace Storage.Controllers
                 });
             return View(await model.ToListAsync());
 		}
+
+
+
+
+
+        public async Task<IActionResult> Search(string category)
+        {
+			var query = _context.Product.Where(p => p.Category.Contains(category));
+			return View(nameof(Index), await query.ToListAsync());
+		}
+
+
 
     }
 }
